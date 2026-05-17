@@ -170,10 +170,3 @@ src/
 ```
 
 ---
-
-<div align="center">
-
-Made with ❤️ for the Facebook data research community
-
-</div>
-
