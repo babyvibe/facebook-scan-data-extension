@@ -1,0 +1,112 @@
+/* Variables */
+:root {
+    --c-vertical-navigation-compact-width: 112px;
+}
+
+c-vertical-navigation {
+
+    /* Compact appearance overrides */
+    &.c-vertical-navigation-appearance-compact {
+        width: var(--c-vertical-navigation-compact-width);
+        min-width: var(--c-vertical-navigation-compact-width);
+        max-width: var(--c-vertical-navigation-compact-width);
+
+        /* Left positioned */
+        &.c-vertical-navigation-position-left {
+
+            /* Side mode */
+            &.c-vertical-navigation-mode-side {
+                margin-left: calc(var(--c-vertical-navigation-compact-width) * -1);
+            }
+
+            /* Opened */
+            &.c-vertical-navigation-opened {
+                margin-left: 0;
+            }
+        }
+
+        /* Right positioned */
+        &.c-vertical-navigation-position-right {
+
+            /* Side mode */
+            &.c-vertical-navigation-mode-side {
+                margin-right: calc(var(--c-vertical-navigation-compact-width) * -1);
+            }
+
+            /* Opened */
+            &.c-vertical-navigation-opened {
+                margin-right: 0;
+            }
+
+            /* Aside wrapper */
+            .c-vertical-navigation-aside-wrapper {
+                left: auto;
+                right: var(--c-vertical-navigation-compact-width);
+            }
+        }
+
+        /* Wrapper */
+        .c-vertical-navigation-wrapper {
+
+            /* Content */
+            .c-vertical-navigation-content {
+
+                > c-vertical-navigation-aside-item,
+                > c-vertical-navigation-basic-item {
+
+                    .c-vertical-navigation-item-wrapper {
+                        margin: 4px 8px 0 8px;
+
+                        .c-vertical-navigation-item {
+                            flex-direction: column;
+                            justify-content: center;
+                            padding: 12px;
+                            border-radius: 6px;
+
+                            .c-vertical-navigation-item-icon {
+                                margin-right: 0;
+                            }
+
+                            .c-vertical-navigation-item-title-wrapper {
+                                margin-top: 8px;
+
+                                .c-vertical-navigation-item-title {
+                                    font-size: 12px;
+                                    font-weight: 500;
+                                    text-align: center;
+                                    line-height: 16px;
+                                }
+
+                                .c-vertical-navigation-item-subtitle {
+                                    display: none !important;
+                                }
+                            }
+
+                            .c-vertical-navigation-item-badge {
+                                position: absolute;
+                                top: 12px;
+                                left: 64px;
+                            }
+                        }
+                    }
+
+                    > c-vertical-navigation-collapsable-item {
+                        display: none
+                    }
+
+                    > c-vertical-navigation-group-item {
+
+                        > .c-vertical-navigation-item-wrapper {
+                            display: none
+                        }
+                    }
+                }
+            }
+        }
+
+        /* Aside wrapper */
+        .c-vertical-navigation-aside-wrapper {
+            left: var(--c-vertical-navigation-compact-width);
+        }
+    }
+}

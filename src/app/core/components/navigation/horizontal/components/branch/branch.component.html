@@ -1,0 +1,98 @@
+<ng-container *ngIf="!child">
+
+    <div [ngClass]="{'c-horizontal-navigation-menu-active': trigger.menuOpen}"
+         [matMenuTriggerFor]="matMenu"
+         #trigger="matMenuTrigger">
+        <ng-container *ngTemplateOutlet="itemTemplate; context: {$implicit: item, idropdown: true}"></ng-container>
+    </div>
+
+</ng-container>
+
+<mat-menu #matMenu="matMenu" class="c-horizontal-navigation-menu-panel" [overlapTrigger]="false">
+
+    <ng-container *ngFor="let item of item.children; trackBy: trackByFn">
+
+        <!-- Basic -->
+        <ng-container *ngIf="item.type === 'basic'">
+
+            <div [disabled]="item.disabled" class="c-horizontal-navigation-menu-item c-child-menu-item" mat-menu-item>
+                <c-horizontal-navigation-basic-item [item]="item" [name]="name"></c-horizontal-navigation-basic-item>
+            </div>
+
+        </ng-container>
+
+        <!-- Branch: aside, collapsable, group -->
+        <ng-container *ngIf="item.type === 'aside' || item.type === 'collapsable' || item.type === 'group'">
+
+            <div class="c-horizontal-navigation-menu-item"
+                 [disabled]="item.disabled"
+                 [matMenuTriggerFor]="branch.matMenu"
+                 mat-menu-item>
+                <ng-container *ngTemplateOutlet="itemTemplate; context: {$implicit: item}"></ng-container>
+
+                <c-horizontal-navigation-branch-item [child]="true"
+                                                     [item]="item"
+                                                     [name]="name"
+                                                     #branch></c-horizontal-navigation-branch-item>
+            </div>
+
+        </ng-container>
+
+        <!-- Divider -->
+        <ng-container *ngIf="item.type === 'divider'">
+
+            <div class="c-horizontal-navigation-menu-item" mat-menu-item>
+                <c-horizontal-navigation-divider-item [item]="item"
+                                                      [name]="name"></c-horizontal-navigation-divider-item>
+            </div>
+
+        </ng-container>
+
+    </ng-container>
+
+</mat-menu>
+
+<!-- Item template -->
+<ng-template let-item let-idropdown="idropdown" #itemTemplate>
+
+    <div class="c-horizontal-navigation-item-wrapper"
+         [class.c-horizontal-navigation-item-has-subtitle]="!!item.subtitle"
+         [ngClass]="item.classes?.wrapper">
+
+        <div class="c-horizontal-navigation-item"
+             [ngClass]="{'c-horizontal-navigation-item-disabled': item.disabled}"
+             [matTooltip]="item.tooltip || ''">
+
+            <!-- Icon -->
+            <ng-container *ngIf="item.icon">
+                <i class="c-horizontal-navigation-item-icon fa-icon icon-size-5" [ngClass]="item.icon"></i>
+            </ng-container>
+
+            <!-- Title & Subtitle -->
+            <div class="c-horizontal-navigation-item-title-wrapper">
+                <div class="c-horizontal-navigation-item-title">
+                    <span [ngClass]="item.classes?.title">{{item.title}}</span>
+                </div>
+
+                <ng-container *ngIf="item.subtitle">
+                    <div class="c-horizontal-navigation-item-subtitle text-hint">
+                        <span [ngClass]="item.classes?.subtitle">{{item.subtitle}}</span>
+                    </div>
+                </ng-container>
+            </div>
+
+            <!-- Badge -->
+            <ng-container *ngIf="item.badge">
+                <div class="c-horizontal-navigation-item-badge">
+                    <div class="c-horizontal-navigation-item-badge-content" [ngClass]="item.badge.classes">
+                        {{item.badge.title}}
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Dropdown icon -->
+            <i *ngIf="idropdown" class="ml-2 fa-icon icon-size-3.5 fa-solid fa-caret-down"></i>
+        </div>
+    </div>
+
+</ng-template>

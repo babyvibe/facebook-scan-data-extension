@@ -1,0 +1,117 @@
+<div class="c-vertical-navigation-wrapper">
+
+  <!-- Header -->
+  <div class="c-vertical-navigation-header">
+    <ng-content select="[cVerticalNavigationHeader]"></ng-content>
+  </div>
+
+  <!-- Content -->
+  <div
+    class="c-vertical-navigation-content" #navigationContent>
+
+    <!-- Content header -->
+    <div class="c-vertical-navigation-content-header">
+      <ng-content select="[cVerticalNavigationContentHeader]"></ng-content>
+    </div>
+
+    <!-- Items -->
+    <ng-container *ngFor="let item of navigation; trackBy: trackByFn">
+
+      <!-- Aside -->
+      <ng-container *ngIf="item.type === 'aside'">
+        <c-vertical-navigation-aside-item
+          [item]="item"
+          [name]="name"
+          [activeItemId]="activeAsideItemId"
+          [autoCollapse]="autoCollapse"
+          [skipChildren]="true"
+          (click)="toggleAside(item)"></c-vertical-navigation-aside-item>
+      </ng-container>
+
+      <!-- Basic -->
+      <ng-container *ngIf="item.type === 'basic'">
+        <c-vertical-navigation-basic-item
+          [item]="item"
+          [name]="name"></c-vertical-navigation-basic-item>
+      </ng-container>
+
+      <!-- Collapsable -->
+      <ng-container *ngIf="item.type === 'collapsable'">
+        <c-vertical-navigation-collapsable-item
+          [item]="item"
+          [name]="name"
+          [autoCollapse]="autoCollapse"></c-vertical-navigation-collapsable-item>
+      </ng-container>
+
+      <!-- Divider -->
+      <ng-container *ngIf="item.type === 'divider'">
+        <c-vertical-navigation-divider-item
+          [item]="item"
+          [name]="name"></c-vertical-navigation-divider-item>
+      </ng-container>
+
+      <!-- Group -->
+      <ng-container *ngIf="item.type === 'group'">
+        <c-vertical-navigation-group-item
+          [item]="item"
+          [name]="name"
+          [autoCollapse]="autoCollapse"></c-vertical-navigation-group-item>
+      </ng-container>
+
+      <!-- Spacer -->
+      <ng-container *ngIf="item.type === 'spacer'">
+        <c-vertical-navigation-spacer-item
+          [item]="item"
+          [name]="name"></c-vertical-navigation-spacer-item>
+      </ng-container>
+
+    </ng-container>
+
+  </div>
+
+  <!-- Menu Footer - Sticky at bottom -->
+  <div class="w-full menu-footer text-sm p-4 text-center text-gray-500 border-t border-gray-200 mt-auto">
+    <!-- Social Media Links -->
+    <div class="flex justify-center gap-4 mb-3">
+      <a href="https://github.com/ncwork/facebook-scan-data-extension" target="_blank" rel="noopener noreferrer"
+         class="text-gray-400 hover:text-gray-800 transition-colors duration-200"
+         title="GitHub">
+        <i class="fab fa-github text-xl"></i>
+      </a>
+    </div>
+    <p class="leading-relaxed">
+      <span class="text-xs text-gray-500">Phiên bản: {{ appVersion }}</span>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="c-vertical-navigation-footer">
+    <ng-content select="[cVerticalNavigationFooter]"></ng-content>
+  </div>
+
+</div>
+
+<!-- Aside -->
+<ng-container *ngIf="activeAsideItemId">
+  <div
+    class="c-vertical-navigation-aside-wrapper"
+    [@fadeInLeft]="position === 'left'"
+    [@fadeInRight]="position === 'right'"
+    [@fadeOutLeft]="position === 'left'"
+    [@fadeOutRight]="position === 'right'">
+
+    <!-- Items -->
+    <ng-container *ngFor="let item of navigation; trackBy: trackByFn">
+
+      <!-- Aside -->
+      <ng-container *ngIf="item.type === 'aside' && item.id === activeAsideItemId">
+        <c-vertical-navigation-aside-item
+          [item]="item"
+          [name]="name"
+          [autoCollapse]="autoCollapse"></c-vertical-navigation-aside-item>
+      </ng-container>
+
+    </ng-container>
+
+  </div>
+</ng-container>

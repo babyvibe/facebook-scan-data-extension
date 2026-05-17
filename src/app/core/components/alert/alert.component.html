@@ -1,0 +1,62 @@
+<div
+    class="c-alert-container"
+    *ngIf="!dismissible || dismissible && !dismissed"
+    [@fadeIn]="!dismissed"
+    [@fadeOut]="!dismissed">
+
+    <!-- Border -->
+    <div
+        class="c-alert-border"
+        *ngIf="appearance === 'border'"></div>
+
+    <!-- Icon -->
+    <div
+        class="c-alert-icon"
+        *ngIf="showIcon">
+
+        <!-- Custom icon -->
+        <div class="c-alert-custom-icon">
+            <ng-content select="[cAlertIcon]"></ng-content>
+        </div>
+
+        <!-- Default icons -->
+        <div class="c-alert-default-icon">
+
+            <i *ngIf="type === 'primary'" class="fa-solid fa-circle-check icon-size-4.5"></i>
+            <i *ngIf="type === 'accent'" class="fa-solid fa-circle-check icon-size-4.5"></i>
+            <i *ngIf="type === 'basic'" class="fa-solid fa-circle-check icon-size-4.5"></i>
+            <i *ngIf="type === 'success'" class="fa-solid fa-circle-check icon-size-4.5"></i>
+
+            <i *ngIf="type === 'warn'" class="fa-solid fa-circle-xmark icon-size-4.5"></i>
+            <i *ngIf="type === 'error'" class="fa-solid fa-circle-xmark icon-size-4.5"></i>
+
+            <i *ngIf="type === 'info'" class="fa-solid fa-circle-info icon-size-4.5"></i>
+
+            <i *ngIf="type === 'warning'" class="fa-solid fa-triangle-exclamation icon-size-4.5"></i>
+
+        </div>
+
+    </div>
+
+    <!-- Content -->
+    <div class="c-alert-content">
+
+        <div class="c-alert-title">
+            <ng-content select="[cAlertTitle]"></ng-content>
+        </div>
+
+        <div class="c-alert-message">
+            <ng-content></ng-content>
+        </div>
+
+    </div>
+
+    <!-- Dismiss button -->
+    <button
+        class="c-alert-dismiss-button"
+        mat-icon-button
+        (click)="dismiss()">
+        <i class="fa-regular fa-xmark icon-size-4"></i>
+    </button>
+
+</div>

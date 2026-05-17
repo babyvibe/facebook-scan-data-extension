@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "origin", "operation": "set", "value": "https://www.facebook.com" },
+        { "header": "referer", "operation": "set", "value": "https://www.facebook.com" },
+        { "header": "Sec-Fetch-Site", "operation": "set", "value": "same-origin" }
+      ]
+    },
+    "condition": { "urlFilter": "facebook.com", "resourceTypes": ["xmlhttprequest"] }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "origin", "operation": "set", "value": "https://business.facebook.com" },
+        { "header": "referer", "operation": "set", "value": "https://business.facebook.com" },
+        { "header": "Sec-Fetch-Site", "operation": "set", "value": "same-origin" }
+      ]
+    },
+    "condition": { "urlFilter": "business.facebook.com", "resourceTypes": ["xmlhttprequest"] }
+  },
+  {
+    "id": 3,
+    "priority": 3,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "origin", "operation": "set", "value": "https://upload.facebook.com" }
+      ]
+    },
+    "condition": { "urlFilter": "upload.facebook.com", "resourceTypes": ["xmlhttprequest"] }
+  }
+]

@@ -1,0 +1,602 @@
+/* Variables */
+:root {
+    --c-vertical-navigation-width: 235px;
+}
+
+c-vertical-navigation {
+    position: sticky;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    top: 0;
+    width: var(--c-vertical-navigation-width);
+    min-width: var(--c-vertical-navigation-width);
+    max-width: var(--c-vertical-navigation-width);
+    height: 100vh;
+    min-height: 100vh;
+    max-height: 100vh;
+    z-index: 200;
+
+    /* ----------------------------------------------------------------------------------------------------- */
+    /* @ Navigation Drawer
+    /* ----------------------------------------------------------------------------------------------------- */
+
+    /* Animations */
+    &.c-vertical-navigation-animations-enabled {
+        transition-duration: 400ms;
+        transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+        transition-property: visibility, margin-left, margin-right, transform, width, max-width, min-width;
+
+        /* Wrapper */
+        .c-vertical-navigation-wrapper {
+            transition-duration: 400ms;
+            transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition-property: width, max-width, min-width;
+        }
+    }
+
+    /* Over mode */
+    &.c-vertical-navigation-mode-over {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+    }
+
+    /* Left position */
+    &.c-vertical-navigation-position-left {
+
+        /* Side mode */
+        &.c-vertical-navigation-mode-side {
+            margin-left: calc(#{var(--c-vertical-navigation-width)} * -1);
+
+            &.c-vertical-navigation-opened {
+                margin-left: 0;
+            }
+        }
+
+        /* Over mode */
+        &.c-vertical-navigation-mode-over {
+            left: 0;
+            transform: translate3d(-100%, 0, 0);
+
+            &.c-vertical-navigation-opened {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        /* Wrapper */
+        .c-vertical-navigation-wrapper {
+            left: 0;
+        }
+    }
+
+    /* Right position */
+    &.c-vertical-navigation-position-right {
+
+        /* Side mode */
+        &.c-vertical-navigation-mode-side {
+            margin-right: calc(var(--c-vertical-navigation-width) * -1);
+
+            &.c-vertical-navigation-opened {
+                margin-right: 0;
+            }
+        }
+
+        /* Over mode */
+        &.c-vertical-navigation-mode-over {
+            right: 0;
+            transform: translate3d(100%, 0, 0);
+
+            &.c-vertical-navigation-opened {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        /* Wrapper */
+        .c-vertical-navigation-wrapper {
+            right: 0;
+        }
+    }
+
+    /* Inner mode */
+    &.c-vertical-navigation-inner {
+        position: relative;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        box-shadow: none;
+
+        .c-vertical-navigation-wrapper {
+            position: relative;
+            overflow: visible;
+            height: auto;
+
+            .c-vertical-navigation-content {
+                overflow: visible !important;
+            }
+        }
+    }
+
+    /* Wrapper */
+    .c-vertical-navigation-wrapper {
+        position: absolute;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 10;
+        background: inherit;
+        box-shadow: inset -1px 0 0 var(--c-border);
+
+        /* Header */
+        .c-vertical-navigation-header {
+
+        }
+
+        /* Content */
+        .c-vertical-navigation-content {
+            flex: 1 1 auto;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+
+            /* Divider */
+            > c-vertical-navigation-divider-item {
+                margin: 24px 0;
+            }
+
+            /* Group */
+            > c-vertical-navigation-group-item {
+                margin-top: 24px;
+            }
+        }
+
+        /* Menu Footer */
+        .menu-footer {
+            flex-shrink: 0;
+            background: inherit;
+        }
+
+        /* Footer */
+        .c-vertical-navigation-footer {
+
+        }
+    }
+
+    /* Aside wrapper */
+    .c-vertical-navigation-aside-wrapper {
+        position: absolute;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        top: 0;
+        bottom: 0;
+        left: var(--c-vertical-navigation-width);
+        width: var(--c-vertical-navigation-width);
+        height: 100%;
+        z-index: 5;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        transition-duration: 400ms;
+        transition-property: left, right;
+        transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+        background: inherit;
+
+        > c-vertical-navigation-aside-item {
+            padding: 24px 0;
+
+            /* First item of the aside */
+            > .c-vertical-navigation-item-wrapper {
+                display: none !important;
+            }
+        }
+    }
+
+    &.c-vertical-navigation-position-right {
+
+        .c-vertical-navigation-aside-wrapper {
+            left: auto;
+            right: var(--c-vertical-navigation-width);
+        }
+    }
+
+    /* ----------------------------------------------------------------------------------------------------- */
+    /* @ Navigation Items
+    /* ----------------------------------------------------------------------------------------------------- */
+
+    /* Navigation items common */
+    c-vertical-navigation-aside-item,
+    c-vertical-navigation-basic-item,
+    c-vertical-navigation-collapsable-item,
+    c-vertical-navigation-divider-item,
+    c-vertical-navigation-group-item,
+    c-vertical-navigation-spacer-item {
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+        user-select: none;
+
+        .c-vertical-navigation-item-wrapper {
+
+            .c-vertical-navigation-item {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 10px 16px;
+                font-size: 13px;
+                font-weight: 500;
+                line-height: 20px;
+                text-decoration: none;
+                border-radius: 6px;
+
+                /* Disabled state */
+                &.c-vertical-navigation-item-disabled {
+                    cursor: default;
+                    opacity: 0.4;
+                }
+
+                .c-vertical-navigation-item-icon {
+                    margin-right: 16px;
+                }
+
+                .c-vertical-navigation-item-title-wrapper {
+
+                    .c-vertical-navigation-item-subtitle {
+                        font-size: 11px;
+                        line-height: 1.5;
+                    }
+                }
+
+                .c-vertical-navigation-item-badge {
+                    margin-left: auto;
+
+                    .c-vertical-navigation-item-badge-content {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 10px;
+                        font-weight: 600;
+                        white-space: nowrap;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Aside, Basic, Collapsable, Group */
+    c-vertical-navigation-aside-item,
+    c-vertical-navigation-basic-item,
+    c-vertical-navigation-collapsable-item,
+    c-vertical-navigation-group-item {
+
+        > .c-vertical-navigation-item-wrapper {
+            margin: 0 12px;
+        }
+    }
+
+    /* Aside, Basic, Collapsable */
+    c-vertical-navigation-aside-item,
+    c-vertical-navigation-basic-item,
+    c-vertical-navigation-collapsable-item {
+        margin-bottom: 4px;
+
+        .c-vertical-navigation-item {
+            cursor: pointer;
+        }
+    }
+
+    /* Aside */
+    c-vertical-navigation-aside-item {
+
+    }
+
+    /* Basic */
+    c-vertical-navigation-basic-item {
+
+    }
+
+    /* Collapsable */
+    c-vertical-navigation-collapsable-item {
+
+        > .c-vertical-navigation-item-wrapper {
+
+            .c-vertical-navigation-item {
+
+                .c-vertical-navigation-item-badge {
+
+                    + .c-vertical-navigation-item-arrow {
+                        margin-left: 8px;
+                    }
+                }
+
+                .c-vertical-navigation-item-arrow {
+                    height: 20px;
+                    line-height: 20px;
+                    margin-left: auto;
+                    transition: transform 300ms cubic-bezier(0.25, 0.8, 0.25, 1),
+                    color 375ms cubic-bezier(0.25, 0.8, 0.25, 1);
+                }
+            }
+        }
+
+        &.c-vertical-navigation-item-expanded {
+
+            > .c-vertical-navigation-item-wrapper {
+
+                .c-vertical-navigation-item {
+
+                    .c-vertical-navigation-item-arrow {
+                        transform: rotate(90deg);
+                    }
+                }
+            }
+        }
+
+        > .c-vertical-navigation-item-children {
+
+            > *:first-child {
+                margin-top: 6px;
+            }
+
+            > *:last-child {
+                padding-bottom: 6px;
+
+                > .c-vertical-navigation-item-children {
+
+                    > *:last-child {
+                        padding-bottom: 0;
+                    }
+                }
+            }
+
+            .c-vertical-navigation-item {
+                padding: 10px 16px;
+            }
+        }
+
+        /* 1st level */
+        .c-vertical-navigation-item-children {
+            overflow: hidden;
+
+            .c-vertical-navigation-item {
+                padding-left: 56px;
+            }
+
+            /* 2nd level */
+            .c-vertical-navigation-item-children {
+
+                .c-vertical-navigation-item {
+                    padding-left: 72px;
+                }
+
+                /* 3rd level */
+                .c-vertical-navigation-item-children {
+
+                    .c-vertical-navigation-item {
+                        padding-left: 88px;
+                    }
+
+                    /* 4th level */
+                    .c-vertical-navigation-item-children {
+
+                        .c-vertical-navigation-item {
+                            padding-left: 104px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Divider */
+    c-vertical-navigation-divider-item {
+        margin: 12px 0;
+
+        .c-vertical-navigation-item-wrapper {
+            height: 1px;
+            box-shadow: 0 1px 0 0;
+        }
+    }
+
+    /* Group */
+    c-vertical-navigation-group-item {
+
+        > .c-vertical-navigation-item-wrapper {
+
+            .c-vertical-navigation-item {
+
+                .c-vertical-navigation-item-badge,
+                .c-vertical-navigation-item-icon {
+                    display: none !important;
+                }
+
+                .c-vertical-navigation-item-title-wrapper {
+
+                    .c-vertical-navigation-item-title {
+                        font-size: 12px;
+                        font-weight: 600;
+                        letter-spacing: 0.05em;
+                        text-transform: uppercase;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Spacer */
+    c-vertical-navigation-spacer-item {
+        margin: 6px 0;
+    }
+}
+
+/* ----------------------------------------------------------------------------------------------------- */
+/* @ Overlay
+/* ----------------------------------------------------------------------------------------------------- */
+.c-vertical-navigation-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 170;
+    opacity: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+
+    + .c-vertical-navigation-aside-overlay {
+        background-color: transparent;
+    }
+}
+
+/* ----------------------------------------------------------------------------------------------------- */
+/* @ Aside overlay
+/* ----------------------------------------------------------------------------------------------------- */
+.c-vertical-navigation-aside-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 169;
+    opacity: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* ----------------------------------------------------------------------------------------------------- */
+/* @ Navigation Items Colors
+/* ----------------------------------------------------------------------------------------------------- */
+
+/* Navigation items common */
+c-vertical-navigation-aside-item,
+c-vertical-navigation-basic-item,
+c-vertical-navigation-collapsable-item,
+c-vertical-navigation-group-item {
+
+    .c-vertical-navigation-item-wrapper {
+
+        .c-vertical-navigation-item {
+            color: currentColor;
+
+            .c-vertical-navigation-item-icon {
+                @apply text-current opacity-60;
+            }
+
+            .c-vertical-navigation-item-title-wrapper {
+
+                .c-vertical-navigation-item-title {
+                    @apply text-current opacity-80;
+                }
+
+                .c-vertical-navigation-item-subtitle {
+                    @apply text-current opacity-50;
+                }
+            }
+        }
+    }
+}
+
+/* Aside, Basic, Collapsable */
+c-vertical-navigation-aside-item,
+c-vertical-navigation-basic-item,
+c-vertical-navigation-collapsable-item {
+
+    > .c-vertical-navigation-item-wrapper {
+
+        .c-vertical-navigation-item {
+
+            /* Active state */
+            &:not(.c-vertical-navigation-item-disabled) {
+
+                &.c-vertical-navigation-item-active {
+                    @apply bg-gray-800 bg-opacity-5 dark:bg-white dark:bg-opacity-12;
+
+                    .c-vertical-navigation-item-icon {
+                        @apply opacity-100;
+                    }
+
+                    .c-vertical-navigation-item-title {
+                        @apply opacity-100;
+                    }
+
+                    .c-vertical-navigation-item-subtitle {
+                        @apply opacity-100;
+                    }
+                }
+            }
+
+            /* Hover state */
+            &:not(.c-vertical-navigation-item-active):not(.c-vertical-navigation-item-disabled) {
+
+                &:hover {
+                    @apply bg-gray-800 bg-opacity-5 dark:bg-white dark:bg-opacity-12;
+
+                    .c-vertical-navigation-item-icon {
+                        @apply opacity-100;
+                    }
+
+                    .c-vertical-navigation-item-title,
+                    .c-vertical-navigation-item-arrow {
+                        @apply opacity-100;
+                    }
+
+                    .c-vertical-navigation-item-subtitle {
+                        @apply opacity-100;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Collapsable */
+c-vertical-navigation-collapsable-item {
+
+    /* Expanded state */
+    &.c-vertical-navigation-item-expanded {
+
+        > .c-vertical-navigation-item-wrapper {
+
+            .c-vertical-navigation-item {
+
+                .c-vertical-navigation-item-icon {
+                    @apply opacity-100;
+                }
+
+                .c-vertical-navigation-item-title,
+                .c-vertical-navigation-item-arrow {
+                    @apply opacity-100;
+                }
+
+                .c-vertical-navigation-item-subtitle {
+                    @apply opacity-100;
+                }
+            }
+        }
+    }
+}
+
+/* Group */
+c-vertical-navigation-group-item {
+
+    > .c-vertical-navigation-item-wrapper {
+
+        .c-vertical-navigation-item {
+
+            .c-vertical-navigation-item-title-wrapper {
+
+                .c-vertical-navigation-item-title {
+                    @apply opacity-100 text-primary-600 dark:text-primary-400;
+                }
+            }
+        }
+    }
+}

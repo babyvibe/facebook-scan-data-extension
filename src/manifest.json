@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Scan Data",
+  "version": "2.0.0",
+  "description": "A powerful browser extension for scanning, collecting, and exporting Facebook data efficiently",
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_icon": {
+      "16": "assets/images/logo/favicon-16x16.png",
+      "32": "assets/images/logo/favicon-32x32.png",
+      "128": "assets/images/logo/logo_128.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "all_frames": false,
+      "matches": [
+        "http://localhost:4300/*"
+      ],
+      "js": [
+        "contentscript.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+
+  "icons": {
+    "16": "assets/images/logo/favicon-16x16.png",
+    "32": "assets/images/logo/favicon-32x32.png",
+    "128": "assets/images/logo/logo_128.png"
+  },
+
+  "permissions": [
+    "power",
+    "tabs",
+    "storage",
+    "declarativeNetRequest"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; script-src 'self'"
+  }
+}

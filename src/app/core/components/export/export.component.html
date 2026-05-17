@@ -1,0 +1,11 @@
+<mat-dialog-content class="flex flex-col flex-auto p-0 max-h-none">
+    <mat-progress-bar *ngIf="!error" mode="indeterminate"></mat-progress-bar>
+    <p *ngIf="!error" class="font-medium text-center text-green-600 py-4">Đang xuất dữ liệu ra file excel...</p>
+
+    <p class="font-medium text-center text-red-600 py-4" *ngIf="error">{{error}}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="px-6 space-x-3 bg-gray-50">
+    <button *ngIf="!error" mat-flat-button color="warn" matDialogClose="stop">Dừng</button>
+    <button *ngIf="error" mat-flat-button color="accent" matDialogClose>Đóng</button>
+</mat-dialog-actions>

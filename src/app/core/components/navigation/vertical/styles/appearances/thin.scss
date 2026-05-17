@@ -1,0 +1,99 @@
+/* Variables */
+:root {
+    --c-vertical-navigation-thin-width: 80px;
+}
+
+c-vertical-navigation {
+
+    /* Thin appearance overrides */
+    &.c-vertical-navigation-appearance-thin {
+        width: var(--c-vertical-navigation-thin-width);
+        min-width: var(--c-vertical-navigation-thin-width);
+        max-width: var(--c-vertical-navigation-thin-width);
+
+        /* Left positioned */
+        &.c-vertical-navigation-position-left {
+
+            &.c-vertical-navigation-mode-side {
+                margin-left: calc(var(--c-vertical-navigation-thin-width) * -1);
+            }
+
+            &.c-vertical-navigation-opened {
+                margin-left: 0;
+            }
+        }
+
+        /* Right positioned */
+        &.c-vertical-navigation-position-right {
+
+            &.c-vertical-navigation-mode-side {
+                margin-right: calc(var(--c-vertical-navigation-thin-width) * -1);
+            }
+
+            &.c-vertical-navigation-opened {
+                margin-right: 0;
+            }
+
+            .c-vertical-navigation-aside-wrapper {
+                left: auto;
+                right: var(--c-vertical-navigation-thin-width);
+            }
+        }
+
+        /* Wrapper */
+        .c-vertical-navigation-wrapper {
+
+            /* Content */
+            .c-vertical-navigation-content {
+
+                > c-vertical-navigation-aside-item,
+                > c-vertical-navigation-basic-item {
+                    flex-direction: column;
+                    justify-content: center;
+                    height: 64px;
+                    min-height: 64px;
+                    max-height: 64px;
+                    padding: 0 16px;
+
+                    .c-vertical-navigation-item-wrapper {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        .c-vertical-navigation-item {
+                            justify-content: center;
+                            padding: 12px;
+                            border-radius: 4px;
+
+                            .c-vertical-navigation-item-icon {
+                                margin: 0;
+                            }
+
+                            .c-vertical-navigation-item-arrow,
+                            .c-vertical-navigation-item-badge-content,
+                            .c-vertical-navigation-item-title-wrapper {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+
+                > c-vertical-navigation-collapsable-item {
+                    display: none
+                }
+
+                > c-vertical-navigation-group-item {
+
+                    > .c-vertical-navigation-item-wrapper {
+                        display: none
+                    }
+                }
+            }
+        }
+
+        /* Aside wrapper */
+        .c-vertical-navigation-aside-wrapper {
+            left: var(--c-vertical-navigation-thin-width);
+        }
+    }
+}

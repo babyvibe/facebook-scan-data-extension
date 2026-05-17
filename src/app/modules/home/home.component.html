@@ -1,0 +1,55 @@
+<div class="absolute inset-0 flex flex-col overflow-y-auto">
+  <div class="w-full px-4 py-8 mx-auto" style="max-width: 1200px;">
+
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+        Facebook Scan Data
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300 mx-auto leading-relaxed">
+        Công cụ quét dữ liệu Facebook mã nguồn mở, giúp thu thập thông tin công khai từ Facebook một cách hiệu quả.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="mb-12">
+      <h2 class="text-3xl font-semibold text-gray-800 dark:text-white mb-6 text-center">Tính năng</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let f of features"
+             class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 shrink-0">
+              <i class="{{f.icon}} text-blue-600 dark:text-blue-400 text-lg"></i>
+            </div>
+            <h3 class="text-base font-semibold text-gray-800 dark:text-white">{{f.title}}</h3>
+          </div>
+          <ul class="space-y-1.5">
+            <li *ngFor="let item of f.items" class="flex items-start gap-2 text-gray-600 dark:text-gray-400 text-sm">
+              <i class="fal fa-circle-check text-blue-500 dark:text-blue-400 mt-0.5 shrink-0"></i>
+              <span>{{item}}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info & GitHub Section -->
+    <div class="mt-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-base font-semibold text-gray-800 dark:text-white mb-1">Mã nguồn mở</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            Dự án được phát triển công khai trên GitHub. Bạn có thể xem mã nguồn, báo lỗi hoặc đóng góp cho dự án.
+          </p>
+        </div>
+        <a href="https://github.com/babyvibe/facebook-scan-data-extension"
+           target="_blank"
+           class="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-gray-700 text-white text-sm font-medium rounded-lg hover:bg-gray-700 dark:hover:bg-gray-600 transition-colors shrink-0">
+          <i class="fab fa-github text-base"></i>
+          Xem trên GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
